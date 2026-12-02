@@ -18,3 +18,47 @@
 		</div>
 	</div>
 </main>
+
+<style>
+	/* Podium vult het hele scherm, de kaart staat in het midden */
+	.stage {
+		position: fixed; /* over de body-marge van global.css heen */
+		inset: 0;
+		display: grid;
+		place-items: center;
+		background: #000 url('../../assets/spike-1-mete/stage.jpg') center / contain no-repeat;
+		perspective: 1000px; /* diepte, zodat de draai 3D lijkt */
+	}
+
+	/* De kaart die straks met GSAP draait */
+	.card {
+		position: relative;
+		width: min(25vh, 40vw); /* schaalt mee met de schermhoogte, net als de achtergrond */
+		aspect-ratio: 5 / 7; /* verhouding van een speelkaart */
+		transform-style: preserve-3d; /* voor- en achterkant draaien samen in 3D */
+		cursor: grab;
+	}
+
+	/* Voor- en achterkant liggen precies op elkaar */
+	.front,
+	.back {
+		position: absolute;
+		inset: 0;
+		overflow: hidden;
+		border-radius: 1rem;
+		backface-visibility: hidden; /* kant die van je af staat is onzichtbaar */
+	}
+
+	/* Achterkant ligt alvast omgedraaid klaar */
+	.back {
+		transform: rotateY(180deg);
+	}
+
+	/* Afbeelding vult de kaart, de rest wordt afgesneden */
+	img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+</style>
