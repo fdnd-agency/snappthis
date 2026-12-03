@@ -1,13 +1,17 @@
 <script>
 	import { gsap } from 'gsap'
+	import { Draggable } from 'gsap/Draggable'
 	import front from '$lib/assets/spike-1-mete/front.jpg'
 	import back from '$lib/assets/spike-1-mete/back.jpg'
+
+	// Draggable aanmelden bij GSAP
+	gsap.registerPlugin(Draggable)
 
 	// Verwijzing naar de kaart in de HTML
 	let card
 
-	// Laat de kaart zweven zodra de pagina in de browser staat
 	$effect(() => {
+		// Laat de kaart zweven
 		const float = gsap.to(card, {
 			y: -10,
 			duration: 1.5,
@@ -16,8 +20,39 @@
 			repeat: -1
 		})
 
-		// Stop de animatie als je de pagina verlaat
-		return () => float.kill()
+		// Onzichtbaar hulpblok: Draggable meet hiermee hoe ver de muis beweegt
+		const proxy = document.createElement('div')
+
+		// Slepen op de kaart draait de kaart, in plaats van hem te verplaatsen
+		const [drag] = Draggable.create(proxy, {
+			trigger: card, // je pakt de kaart vast, maar het hulpblok beweegt
+			cursor: 'grab',
+			activeCursor: 'grabbing',
+
+			// Vastpakken: kaart komt iets omhoog
+			onPress() {
+				gsap.to(card, { scale: 1.05, duration: 0.2 })
+			},
+
+			// Slepen: muisafstand wordt een hoek
+			onDrag() {
+				gsap.set(card, {
+					rotationY: this.x, // links/rechts draait om de Y-as
+					rotationX: -this.y // omhoog/omlaag draait om de X-as (min, anders draait hij verkeerd om)
+				})
+			},
+
+			// Loslaten: kaart wordt weer normaal groot
+			onRelease() {
+				gsap.to(card, { scale: 1, duration: 0.2 })
+			}
+		})
+
+		// Stop alles als je de pagina verlaat
+		return () => {
+			float.kill()
+			drag.kill()
+		}
 	})
 </script>
 
