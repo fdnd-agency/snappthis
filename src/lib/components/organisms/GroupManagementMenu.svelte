@@ -18,20 +18,14 @@
 		<form method="POST" action="?/leave" use:enhance>
 			<!-- Verborgen veld: zo weet de server om welke groep het gaat -->
 			<input type="hidden" name="uuid" value={group.uuid} />
-			<button type="submit" class="option">
-				<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-					<path d="M14 4h5v16h-5M3 12h11M7 8l-4 4 4 4" />
-				</svg>
+			<button type="submit" class="option leave">
 				Leave this group
 			</button>
 		</form>
 
 		<form method="POST" action="?/delete" use:enhance={confirmDelete}>
 			<input type="hidden" name="uuid" value={group.uuid} />
-			<button type="submit" class="option">
-				<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-					<path d="M5 5l14 14M19 5L5 19" />
-				</svg>
+			<button type="submit" class="option delete">
 				Delete this group
 			</button>
 		</form>
@@ -84,13 +78,24 @@
 			outline: 2px solid var(--color-accent-blue-black-30);
 			outline-offset: 2px;
 		}
+
+		/* Icoon voor de knoptekst, de vorm komt uit de styleguide (Lea Verou) */
+		&::before {
+			content: '';
+			flex-shrink: 0; /* niet kleiner worden in de flex-rij */
+			width: 1.4rem;
+			height: 1.4rem;
+			background-color: currentColor; /* zelfde kleur als de tekst */
+			mask: var(--icon) no-repeat center / contain; /* knipt de vorm van het icoon uit */
+		}
 	}
 
-	.icon {
-		width: 1.4rem;
-		height: 1.4rem;
-		fill: none;
-		stroke: currentColor;
-		stroke-width: 2;
+	/* Per knop kiezen welk icoon */
+	.leave {
+		--icon: var(--icon-leave);
+	}
+
+	.delete {
+		--icon: var(--icon-delete);
 	}
 </style>
