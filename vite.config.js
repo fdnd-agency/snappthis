@@ -3,6 +3,8 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
+	// GSAP meebundelen voor de server, anders kan Netlify gsap/Draggable niet laden
+	ssr: { noExternal: ['gsap'] },
 	plugins: [
 		sveltekit({
 			compilerOptions: {
