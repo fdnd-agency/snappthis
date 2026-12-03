@@ -1,12 +1,30 @@
 <script>
+	import { gsap } from 'gsap'
 	import front from '$lib/assets/spike-1-mete/front.jpg'
 	import back from '$lib/assets/spike-1-mete/back.jpg'
+
+	// Verwijzing naar de kaart in de HTML
+	let card
+
+	// Laat de kaart zweven zodra de pagina in de browser staat
+	$effect(() => {
+		const float = gsap.to(card, {
+			y: -10,
+			duration: 1.5,
+			ease: 'sine.inOut', // zacht versnellen en afremmen
+			yoyo: true,
+			repeat: -1
+		})
+
+		// Stop de animatie als je de pagina verlaat
+		return () => float.kill()
+	})
 </script>
 
 <!-- Podium met een kaart die je kunt vastpakken en omdraaien -->
 <main class="stage">
-	<!-- Dit blok draait straks met GSAP -->
-	<div class="card">
+	<!-- Dit blok draait met GSAP, bind:this zet het in de variabele card -->
+	<div class="card" bind:this={card}>
 		<!-- Voorkant: maskers -->
 		<div class="front">
 			<img src={front} alt="" />
@@ -20,7 +38,6 @@
 </main>
 
 <style>
-	/* Podium vult het hele scherm, de kaart staat in het midden */
 	.stage {
 		position: fixed; /* over de body-marge van global.css heen */
 		inset: 0;
