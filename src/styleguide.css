@@ -30,6 +30,16 @@
     --icon-width: 2.125rem;
 
     /* =========================
+       ICONS
+       SVG-iconen als custom property (Lea Verou, zie issue #285)
+       Gebruik: mask met background-color: currentColor
+       ========================= */
+    /* Pijl naar buiten: groep verlaten */
+    --icon-leave: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'><path d='M14 4h5v16h-5M3 12h11M7 8l-4 4 4 4'/></svg>");
+    /* Kruis: groep verwijderen */
+    --icon-delete: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'><path d='M5 5l14 14M19 5L5 19'/></svg>");
+
+    /* =========================
        ANIMATION
        ========================= */
     --transition-duration: 0.3s;
