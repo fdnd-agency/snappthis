@@ -42,9 +42,23 @@
 				})
 			},
 
-			// Loslaten: kaart wordt weer normaal groot
+			// Loslaten: kaart draait naar de dichtstbijzijnde kant
 			onRelease() {
-				gsap.to(card, { scale: 1, duration: 0.2 })
+				// Dichtstbijzijnde kant = dichtstbijzijnde veelvoud van 180 graden
+				const snapY = Math.round(this.x / 180) * 180
+				const snapX = Math.round(this.y / 180) * 180
+
+				gsap.to(card, {
+					rotationY: snapY,
+					rotationX: -snapX,
+					scale: 1, // weer normaal groot
+					duration: 0.5,
+					ease: 'back.out' // schiet iets door en veert terug
+				})
+
+				// Hulpblok op dezelfde stand zetten, zodat de volgende sleep vanaf hier begint
+				gsap.set(proxy, { x: snapY, y: snapX })
+				this.update()
 			}
 		})
 
