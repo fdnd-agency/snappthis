@@ -3,12 +3,16 @@
 	import { Draggable } from 'gsap/Draggable'
 	import front from '$lib/assets/spike-1-mete/front.jpg'
 	import back from '$lib/assets/spike-1-mete/back.jpg'
+	import scare from '$lib/assets/spike-1-mete/KOP3.jpeg'
 
 	// Draggable aanmelden bij GSAP
 	gsap.registerPlugin(Draggable)
 
 	// Verwijzing naar de kaart in de HTML
 	let card
+
+	// Verwijzing naar de jumpscare-afbeelding
+	let scareImage
 
 	$effect(() => {
 		// Laat de kaart zweven
@@ -22,6 +26,26 @@
 
 		// Onzichtbaar hulpblok: Draggable meet hiermee hoe ver de muis beweegt
 		const proxy = document.createElement('div')
+
+		// Onthoudt of de achterkant al te zien was, zodat de jumpscare alleen komt bij omdraaien
+		let showingBack = false
+
+		// Jumpscare: afbeelding springt groot in beeld en verdwijnt weer
+		const jumpscare = () => {
+			gsap.fromTo(
+				scareImage,
+				{ opacity: 0, scale: 0.6 }, // begin: onzichtbaar en klein
+				{
+					opacity: 1,
+					scale: 1.1,
+					duration: 0.15, // heel snel, dat maakt het eng
+					ease: 'power4.out',
+					yoyo: true, // daarna weer terug naar onzichtbaar
+					repeat: 1, // 1 keer terug
+					repeatDelay: 0.4 // even blijven staan
+				}
+			)
+		}
 
 		// Slepen op de kaart draait de kaart, in plaats van hem te verplaatsen
 		const [drag] = Draggable.create(proxy, {
@@ -59,6 +83,15 @@
 				// Hulpblok op dezelfde stand zetten, zodat de volgende sleep vanaf hier begint
 				gsap.set(proxy, { x: snapY, y: snapX })
 				this.update()
+
+				// Achterkant = oneven aantal halve slagen (180 graden)
+				const isBack = Math.abs((snapY + snapX) / 180) % 2 === 1
+
+				// Alleen schrikken als de kaart van voor naar achter gaat
+				if (isBack && !showingBack) {
+					jumpscare()
+				}
+				showingBack = isBack
 			}
 		})
 
@@ -84,6 +117,8 @@
 			<img src={back} alt="" />
 		</div>
 	</div>
+	<!-- Jumpscare, verborgen tot de kaart naar de achterkant draait -->
+	<img class="scare" src={scare} alt="" bind:this={scareImage} />
 </main>
 
 <style>
@@ -126,5 +161,13 @@
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
+	}
+
+	/* Jumpscare ligt over het hele scherm, onzichtbaar en niet klikbaar */
+	.scare {
+		position: fixed;
+		inset: 0;
+		opacity: 0;
+		pointer-events: none; /* je kunt er doorheen klikken naar de kaart */
 	}
 </style>
