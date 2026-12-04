@@ -1,6 +1,7 @@
 <script>
 import { Canvas } from '@threlte/core';
 import Scene from './Scene.svelte'
+import DreamNavigation from '$lib/components/DreamNavigation.svelte';
 </script>
 
 <section class="dreamscape">
@@ -11,6 +12,8 @@ import Scene from './Scene.svelte'
         <Scene/>
     </Canvas>
 </div>
+
+<DreamNavigation/>
 
 </section>
 
