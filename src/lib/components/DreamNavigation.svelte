@@ -1,12 +1,17 @@
 <script>
+  import gsap from 'gsap';
   import { dreams } from "$lib/dreams.js";
   import Circles from "$lib/assets/images/circles.svg";
 
   let activeDream = $state(0);
+
+  function selectDream(index) {
+    activeDream = index;
+  }
 </script>
 
 <section>
-  <h2>Secret garden</h2>
+  <h2>{dreams[activeDream].title}</h2>
   <h3>Enter the dream</h3>
 
   <div>
@@ -14,8 +19,8 @@
 
     <button class="prev"></button>
 
-    {#each dreams as dream}
-      <button>
+    {#each dreams as dream, index}
+      <button onclick= {() => selectDream(index)}>
         <img src={dream.image} alt={dream.title} />
       </button>
     {/each}
