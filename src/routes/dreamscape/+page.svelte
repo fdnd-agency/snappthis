@@ -1,25 +1,23 @@
 <script>
-import { Canvas } from '@threlte/core';
-import Scene from './Scene.svelte'
-import DreamNavigation from '$lib/components/DreamNavigation.svelte';
+  import { Canvas } from "@threlte/core";
+  import Scene from "./Scene.svelte";
+  import DreamNavigation from "$lib/components/DreamNavigation.svelte";
 </script>
 
 <section class="dreamscape slide">
-<h1>Choose your dream</h1>
+  <h1>Choose your dream</h1>
 
-<div class="sphere">
+  <div class="sphere">
     <Canvas>
-        <Scene/>
+      <Scene />
     </Canvas>
-</div>
+  </div>
 
-<DreamNavigation/>
-
+  <DreamNavigation />
 </section>
 
 <style>
-
-.dreamscape {
+  .dreamscape {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -28,22 +26,21 @@ import DreamNavigation from '$lib/components/DreamNavigation.svelte';
     background-color: #30204e;
     padding-top: 1rem;
     color: white;
-}
+  }
 
-.slide {
-   width: 100%;
-   min-height: 100dvh;
-   position: relative;
-   overflow: hidden;
-}
+  .slide {
+    width: 100%;
+    min-height: 100dvh;
+    position: relative;
+    overflow: hidden;
+  }
 
-h1 {
+  h1 {
     margin: 0;
-}
+  }
 
-.sphere {
+  .sphere {
     width: 100%;
     height: 350px;
-}
-
+  }
 </style>
