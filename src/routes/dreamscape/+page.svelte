@@ -3,10 +3,36 @@ import { Canvas } from '@threlte/core';
 import Scene from './Scene.svelte'
 </script>
 
+<section class="dreamscape">
 <h1>Choose your dream</h1>
 
-<div class="">
+<div class="sphere">
     <Canvas>
         <Scene/>
     </Canvas>
 </div>
+
+</section>
+
+<style>
+
+.dreamscape {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100dvh;
+    background-color: #30204e;
+    padding-top: 1rem;
+}
+
+h1 {
+    margin: 0;
+}
+
+.sphere {
+    width: 100%;
+    height: 500px;
+}
+
+</style>
