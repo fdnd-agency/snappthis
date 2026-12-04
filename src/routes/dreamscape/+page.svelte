@@ -2,6 +2,7 @@
   import { Canvas } from "@threlte/core";
   import Scene from "./Scene.svelte";
   import DreamNavigation from "$lib/components/DreamNavigation.svelte";
+  import background from '$lib/assets/images/Background.png'
 </script>
 
 <section class="dreamscape slide">
@@ -17,6 +18,11 @@
 </section>
 
 <style>
+  
+  :global(body){
+    margin: 0;
+  }
+
   .dreamscape {
     display: flex;
     flex-direction: column;
@@ -24,8 +30,11 @@
     justify-content: flex-start;
     min-height: 100dvh;
     background-color: #30204e;
+    opacity: 2.2;
     padding-top: 1rem;
     color: white;
+    background-image: url('$lib/assets/images/background.png');
+    box-sizing: border-box;
   }
 
   .slide {
@@ -42,5 +51,6 @@
   .sphere {
     width: 100%;
     height: 350px;
+    opacity: 1;
   }
 </style>

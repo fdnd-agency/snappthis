@@ -5,5 +5,5 @@ import { MeshBasicMaterial, PerspectiveCamera, Sphere, SphereGeometry } from 'th
 
 <T.Mesh>
     <T.SphereGeometry args={[2, 32,32]}/>
-    <T.MeshBasicMaterial color="hotpink" />
+    <T.MeshBasicMaterial color="#B47DE8" />
 </T.Mesh>
