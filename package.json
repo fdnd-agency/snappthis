@@ -18,6 +18,7 @@
 	},
 	"dependencies": {
 		"@threlte/core": "^8.7.0",
+		"gsap": "^3.15.1",
 		"three": "^0.187.0"
 	}
 }
