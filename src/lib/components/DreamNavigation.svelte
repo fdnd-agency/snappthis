@@ -7,7 +7,22 @@
 
   function selectDream(index) {
     activeDream = index;
-  }
+
+  gsap.to(`.portal:not(.portal-${index})`, {
+    scale: 1,
+    duration: 0.4,
+    ease: 'power2.out'
+  });
+
+  gsap.to (`.portal-${index}`, {
+    scale: 1.5,
+    duration: 0.4,
+    ease: 'power2.out',
+    overwrite: 'auto'
+});
+
+}
+  
 </script>
 
 <section>
@@ -20,7 +35,8 @@
     <button class="prev"></button>
 
     {#each dreams as dream, index}
-      <button onclick= {() => selectDream(index)}>
+      <button class="portal portal-{index}"
+      onclick= {() => selectDream(index)}>
         <img src={dream.image} alt={dream.title} />
       </button>
     {/each}
