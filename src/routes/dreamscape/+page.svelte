@@ -4,7 +4,7 @@ import Scene from './Scene.svelte'
 import DreamNavigation from '$lib/components/DreamNavigation.svelte';
 </script>
 
-<section class="dreamscape">
+<section class="dreamscape slide">
 <h1>Choose your dream</h1>
 
 <div class="sphere">
@@ -27,6 +27,14 @@ import DreamNavigation from '$lib/components/DreamNavigation.svelte';
     min-height: 100dvh;
     background-color: #30204e;
     padding-top: 1rem;
+    color: white;
+}
+
+.slide {
+   width: 100%;
+   min-height: 100dvh;
+   position: relative;
+   overflow: hidden;
 }
 
 h1 {
@@ -35,7 +43,7 @@ h1 {
 
 .sphere {
     width: 100%;
-    height: 500px;
+    height: 350px;
 }
 
 </style>

@@ -1,0 +1,10 @@
+<svg width="168" height="41" viewBox="0 0 168 41" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="stroke0_47_403" fill="white">
+<path d="M168 20.5C168 31.8218 130.392 41 84 41C37.6081 41 0 31.8218 0 20.5C0 9.17816 37.6081 0 84 0C130.392 0 168 9.17816 168 20.5Z"/>
+</mask>
+<ellipse cx="84" cy="20.5" rx="84" ry="20.5" stroke-width="2" stroke="#D9D8DA" stroke-opacity="0.4" mask="url(#stroke0_47_403)"/>
+<mask id="stroke1_47_403" fill="white">
+<path d="M153 20C153 27.732 122.332 34 84.5 34C46.6685 34 16 27.732 16 20C16 12.268 46.6685 6 84.5 6C122.332 6 153 12.268 153 20Z"/>
+</mask>
+<ellipse cx="84.5" cy="20" rx="68.5" ry="14" stroke-width="2" stroke="#D9D8DA" stroke-opacity="0.7" mask="url(#stroke1_47_403)"/>
+</svg>
