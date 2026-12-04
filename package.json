@@ -15,5 +15,9 @@
 		"@sveltejs/vite-plugin-svelte": "^7.1.2",
 		"svelte": "^5.56.1",
 		"vite": "^8.0.16"
+	},
+	"dependencies": {
+		"@threlte/core": "^8.7.0",
+		"three": "^0.187.0"
 	}
 }
