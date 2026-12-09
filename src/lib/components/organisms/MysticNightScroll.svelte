@@ -17,6 +17,10 @@
 </main>
 
 <style>
+    /* Spike-pagina heeft geen navigatiebalk, dus geen ruimte onderaan nodig */
+	:global(body:has(.night)) {
+		margin-bottom: 0;
+	}
 	/* Lange pagina: 3 schermen scrollen = ruimte voor de animatie */
 	.night {
 		height: 300vh;
@@ -53,8 +57,10 @@
 
 	/* Maan midden boven, zwarte achtergrond valt weg door screen */
 	.moon {
-		height: 60%;
-		justify-self: center;
+		height: 50%;
+		justify-self: end;
+		align-self: start;
+		margin-inline-end: 10%;
 		mix-blend-mode: screen;
 	}
 
@@ -86,7 +92,7 @@
 			.moon {
 				animation: --reveal-moon linear both;
 				animation-timeline: scroll(root);
-				animation-range: 60% 100%;
+				animation-range: 50% 100%;
 			}
 		}
 	}
@@ -103,6 +109,6 @@
 
 	@keyframes --reveal-moon {
 		from { clip-path: circle(0%); }
-		to { clip-path: circle(50%); }
+		to { clip-path: circle(40%); }
 	}
 </style>
