@@ -30,6 +30,7 @@
 		height: 100dvh;
 		overflow: hidden;
 		display: grid;
+        grid-template: 100% / 100%;
 	}
 
 	/* Alle lagen in dezelfde grid-cel = op elkaar gestapeld */
@@ -47,11 +48,12 @@
 	/* Schemerlaag over de sterren heen */
 	.dusk {
 		background: linear-gradient(#2b1b4d, #c8603d);
+        opacity: 0;
 	}
 
 	/* Maan midden boven, zwarte achtergrond valt weg door screen */
 	.moon {
-		height: 70%;
+		height: 60%;
 		justify-self: center;
 		mix-blend-mode: screen;
 	}
@@ -59,6 +61,48 @@
 	/* Bergen onderaan, over de hele breedte */
 	.mountains {
 		width: 100%;
-		align-self: end;
+	    align-self: end;
+        translate: 0 20%;
+	}
+
+    /* Alleen animeren als de browser het kan én de gebruiker beweging wil */
+	@supports (animation-timeline: scroll()) {
+		@media (prefers-reduced-motion: no-preference) {
+			/* Schemer vervaagt in de eerste 75% van het scrollen */
+			.dusk {
+				animation: --fade-dusk linear both;
+				animation-timeline: scroll(root);
+				animation-range: 0% 75%;
+			}
+
+			/* Bergen zakken langzaam over de hele scroll */
+			.mountains {
+				animation: --sink-mountains linear both;
+				animation-timeline: scroll(root);
+				animation-range: 0% 100%;
+			}
+
+			/* Maan verschijnt als cirkel in de laatste 40% */
+			.moon {
+				animation: --reveal-moon linear both;
+				animation-timeline: scroll(root);
+				animation-range: 60% 100%;
+			}
+		}
+	}
+
+	@keyframes --fade-dusk {
+		from { opacity: 1; }
+		to { opacity: 0; }
+	}
+
+	@keyframes --sink-mountains {
+		from { translate: 0 0; }
+		to { translate: 0 20%; }
+	}
+
+	@keyframes --reveal-moon {
+		from { clip-path: circle(0%); }
+		to { clip-path: circle(50%); }
 	}
 </style>
