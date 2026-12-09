@@ -64,11 +64,14 @@
 		mix-blend-mode: screen;
 	}
 
-	/* Bergen onderaan, over de hele breedte */
+	/* Bergen onderaan, over de hele breedte, maar nooit hoger dan 60% van het scherm */
 	.mountains {
 		width: 100%;
-	    align-self: end;
-        translate: 0 20%;
+		max-height: 100%;
+		object-fit: cover;
+		object-position: top;
+		align-self: end;
+		translate: 0 20%;
 	}
 
     /* Alleen animeren als de browser het kan én de gebruiker beweging wil */
