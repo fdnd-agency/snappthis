@@ -1,18 +1,29 @@
 <script>
     // haalt de props uit de server js
-    let { data } = $props()
+    let { data, form } = $props()
 
     import Header from '$lib/components/organisms/Header.svelte';
 
     import Footer from '$lib/components/organisms/Footer.svelte';
+
+    // Formulier openhouden bij een fout, en sluiten na een melding
+    const showForm = $derived(form?.error || (data.showForm && !form?.message))
 </script>
 
+<!-- De + opent het formulier via ?create en sluit het weer zonder ?create -->
 <Header 
     title="Your snappmaps"
     showBackButton={true}
     backUrl="/groups"
     showAddButton={true}
+    addUrl={showForm ? `/groups/${data.slug}` : `/groups/${data.slug}?create`}
+    addLabel={showForm ? 'Close the new snappmap form' : 'Create a new snappmap'}
+    addOpen={showForm}
 />
+
+{#if showForm}
+    <p>Form comes here</p>
+{/if}
 
 <ul class="groups">
     {#each data.snappmaps as snapmap}

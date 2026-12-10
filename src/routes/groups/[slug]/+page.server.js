@@ -1,6 +1,6 @@
 export const csr = false
 
-export async function load({ fetch, params }) {
+export async function load({ fetch, params, url }) {
     // Get the selected group using the slug from the URL.
     const groupResponse = await fetch(
         `https://fdnd-agency.directus.app/items/snappthis_group?filter[slug][_eq]=${params.slug}&fields=uuid,name`
@@ -18,6 +18,10 @@ export async function load({ fetch, params }) {
 
     return {
         group,
-        snappmaps
+        snappmaps,
+        // Slug van deze groep
+        slug: params.slug,
+        // /groups/[slug]?create toont het formulier
+        showForm: url.searchParams.has('create')
     }
 }
