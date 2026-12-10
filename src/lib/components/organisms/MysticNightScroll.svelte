@@ -1,7 +1,9 @@
 <script>
 	import stars from '$lib/assets/spike-2-mete/stars.webp'
+    import starsSmall from '$lib/assets/spike-2-mete/stars-small.webp'
 	import moon from '$lib/assets/spike-2-mete/moon.webp'
 	import mountains from '$lib/assets/spike-2-mete/mountains.webp'
+    import mountainsSmall from '$lib/assets/spike-2-mete/mountains-small.webp'
 </script>
 
 <!-- Lange pagina: de scroll-afstand stuurt straks de animatie -->
@@ -9,10 +11,12 @@
 	<!-- Scène blijft staan (sticky) terwijl je scrolt -->
 	<div class="scene">
 		<!-- Lagen van achter naar voor -->
-		<img class="stars" src={stars} alt="" />
+		<!-- Browser kiest zelf de kleinste afbeelding die scherp genoeg is -->
+		<img class="stars" src={stars} srcset="{starsSmall} 1280w, {stars} 2560w" sizes="100vw" alt="" />
 		<div class="dusk"></div>
 		<img class="moon" src={moon} alt="" />
-		<img class="mountains" src={mountains} alt="" />
+        <!-- Bergen = LCP, dus eerst laden; browser kiest de juiste maat -->
+		<img class="mountains" src={mountains} srcset="{mountainsSmall} 1280w, {mountains} 2560w" sizes="100vw" fetchpriority="high" alt="" />
 	</div>
 </main>
 
