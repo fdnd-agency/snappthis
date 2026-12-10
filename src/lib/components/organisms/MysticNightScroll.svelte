@@ -12,11 +12,11 @@
 	<div class="scene">
 		<!-- Lagen van achter naar voor -->
 		<!-- Browser kiest zelf de kleinste afbeelding die scherp genoeg is -->
-		<img class="stars" src={stars} srcset="{starsSmall} 1280w, {stars} 2560w" sizes="100vw" alt="" />
+		<img class="stars" src={stars} srcset="{starsSmall} 1280w, {stars} 2560w" sizes="100vw" width="2560" height="3840" alt="" />
 		<div class="dusk"></div>
-		<img class="moon" src={moon} alt="" />
+		<img class="moon" src={moon} width="800" height="1422" alt="" />
         <!-- Bergen = LCP, dus eerst laden; browser kiest de juiste maat -->
-		<img class="mountains" src={mountains} srcset="{mountainsSmall} 1280w, {mountains} 2560w" sizes="100vw" fetchpriority="high" alt="" />
+		<img class="mountains" src={mountains} srcset="{mountainsSmall} 1280w, {mountains} 2560w" sizes="100vw" fetchpriority="high" width="2560" height="1593" alt="" />
 	</div>
 </main>
 
@@ -62,15 +62,17 @@
 	/* Maan midden boven, zwarte achtergrond valt weg door screen */
 	.moon {
 		height: 50%;
+        width: auto;
 		justify-self: end;
 		align-self: start;
 		margin-inline-end: 10%;
 		mix-blend-mode: screen;
 	}
 
-	/* Bergen onderaan, over de hele breedte, maar nooit hoger dan 60% van het scherm */
+	/* Bergen onderaan, over de hele breedte, nooit hoger dan het scherm */
 	.mountains {
 		width: 100%;
+        height: auto;
 		max-height: 100%;
 		object-fit: cover;
 		object-position: top;
