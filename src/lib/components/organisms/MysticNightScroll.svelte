@@ -4,19 +4,33 @@
 	import moon from '$lib/assets/spike-2-mete/moon.webp'
 	import mountains from '$lib/assets/spike-2-mete/mountains.webp'
     import mountainsSmall from '$lib/assets/spike-2-mete/mountains-small.webp'
+	
+	import starsAvif from '$lib/assets/spike-2-mete/stars.avif'
+	import starsSmallAvif from '$lib/assets/spike-2-mete/stars-small.avif'
+	import moonAvif from '$lib/assets/spike-2-mete/moon.avif'
+	import mountainsAvif from '$lib/assets/spike-2-mete/mountains.avif'
+	import mountainsSmallAvif from '$lib/assets/spike-2-mete/mountains-small.avif'
 </script>
 
 <!-- Lange pagina: de scroll-afstand stuurt straks de animatie -->
 <main class="night">
 	<!-- Scène blijft staan (sticky) terwijl je scrolt -->
 	<div class="scene">
-		<!-- Lagen van achter naar voor -->
-		<!-- Browser kiest zelf de kleinste afbeelding die scherp genoeg is -->
-		<img class="stars" src={stars} srcset="{starsSmall} 1280w, {stars} 2560w" sizes="100vw" width="2560" height="3840" alt="" />
+		<!-- srcset: browser kiest zelf de kleinste afbeelding die scherp genoeg is -->
+		<picture>
+			<source type="image/avif" srcset="{starsSmallAvif} 1280w, {starsAvif} 2560w" sizes="100vw" />
+			<img class="stars" src={stars} srcset="{starsSmall} 1280w, {stars} 2560w" sizes="100vw" width="2560" height="3840" alt="" />
+		</picture>
 		<div class="dusk"></div>
-		<img class="moon" src={moon} width="800" height="1422" alt="" />
-        <!-- Bergen = LCP, dus eerst laden; browser kiest de juiste maat -->
-		<img class="mountains" src={mountains} srcset="{mountainsSmall} 1280w, {mountains} 2560w" sizes="100vw" fetchpriority="high" width="2560" height="1593" alt="" />
+		<picture>
+			<source type="image/avif" srcset={moonAvif} />
+			<img class="moon" src={moon} width="800" height="1422" alt="" />
+		</picture>
+		<!-- Bergen = LCP, dus eerst laden -->
+		<picture>
+			<source type="image/avif" srcset="{mountainsSmallAvif} 1280w, {mountainsAvif} 2560w" sizes="100vw" />
+			<img class="mountains" src={mountains} srcset="{mountainsSmall} 1280w, {mountains} 2560w" sizes="100vw" fetchpriority="high" width="2560" height="1593" alt="" />
+		</picture>
 	</div>
 </main>
 
@@ -41,8 +55,14 @@
         grid-template: 100% / 100%;
 	}
 
+	/* picture zelf geen box geven, zodat de img erin het grid-item wordt */
+	.scene picture {
+		display: contents;
+	}
+
 	/* Alle lagen in dezelfde grid-cel = op elkaar gestapeld */
-	.scene > * {
+	.scene img,
+	.dusk {
 		grid-area: 1 / 1;
 	}
 
