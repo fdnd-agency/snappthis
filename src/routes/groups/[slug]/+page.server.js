@@ -32,7 +32,7 @@ export async function load({ fetch, params, url }) {
 
 export const actions = {
     // Nieuwe snappmap: <form action="?/create"> post hierheen
-    create: async ({ request, fetch }) => {
+    create: async ({ request, fetch, params }) => {
         const formData = await request.formData()
 
         // Spaties aan het begin en eind weghalen
@@ -88,10 +88,38 @@ export const actions = {
         if (existingSnappmaps.length > 0) {
             return fail(400, { ...values, field: 'name', error: 'A snappmap with this name already exists.' })
         }
-        
-        // TODO #293: snappmap opslaan in Directus en koppelen aan de groep
 
-        // Gelukt: de pagina sluit het formulier (showForm in +page.svelte kijkt naar form.message)
+        // De groep ophalen via de slug in de url, we hebben de uuid nodig voor de koppeling
+        const groupResponse = await fetch(
+            `${directusUrl}/items/snappthis_group?filter[slug][_eq]=${params.slug}&fields=uuid`
+        )
+        const { data: groups } = await groupResponse.json()
+        const group = groups[0]
+
+        if (!group) {
+            return fail(404, { ...values, error: 'This group could not be found.' })
+        }
+
+        // Snappmap aanmaken in Directus
+        const createResponse = await fetch(`${directusUrl}/items/snappthis_snapmap`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                name,
+                slug,
+                time_start,
+                time_end,
+                allow_roll,
+                // Meteen koppelen aan de groep via de tussentabel, net als users bij een nieuwe groep
+                groups: [{ snappthis_group_uuid: group.uuid }]
+            })
+        })
+
+        if (!createResponse.ok) {
+            return fail(500, { ...values, error: 'Something went wrong, please try again.' })
+        }
+
+        // Gelukt: de pagina sluit het formulier en de nieuwe snappmap staat in de lijst
         return { message: `Snappmap "${name}" has been created.` }
     }
 }
