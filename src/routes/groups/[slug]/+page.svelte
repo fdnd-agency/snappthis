@@ -25,7 +25,12 @@
 
 <main>
     {#if showForm}
-        <CreateSnappmapForm groupName={data.group.name} />
+        <CreateSnappmapForm groupName={data.group.name} result={form} />
+    {/if}
+
+    {#if form?.message}
+        <!-- role="status": een screenreader leest de melding voor -->
+        <p class="message" role="status">{form.message}</p>
     {/if}
 
     <ul class="groups">
@@ -50,5 +55,10 @@
 <Footer />
 
 <style>
-
+    .message {
+        padding: var(--spacing-s);
+        background-color: var(--color-accent-blue-white-90);
+        color: var(--color-accent-blue);
+        font-size: var(--font-size-p);
+    }
 </style>

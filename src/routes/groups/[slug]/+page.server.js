@@ -46,15 +46,15 @@ export const actions = {
 
         // Validatie: bij een fout de waarden en melding teruggeven
         if (!name) {
-            return fail(400, { ...values, error: 'Please enter a snappmap name.' })
+            return fail(400, { ...values, field: 'name', error: 'Please enter a snappmap name.' })
         }
 
         if (name.length > 50) {
-            return fail(400, { ...values, error: 'The snappmap name can be 50 characters at most.' })
+            return fail(400, { ...values, field: 'name', error: 'The snappmap name can be 50 characters at most.' })
         }
 
         if (!time_start || !time_end) {
-            return fail(400, { ...values, error: 'Please enter a start and end time.' })
+            return fail(400, { ...values, field: 'time', error: 'Please enter a start and end time.' })
         }
 
         // Tekst omzetten naar een datum, zodat we ze kunnen vergelijken
@@ -63,11 +63,11 @@ export const actions = {
 
         // Geen geldige datum? Dan geeft getTime() NaN (geen getal)
         if (isNaN(start.getTime()) || isNaN(end.getTime())) {
-            return fail(400, { ...values, error: 'Please enter a valid start and end time.' })
+            return fail(400, { ...values, field: 'time', error: 'Please enter a valid start and end time.' })
         }
 
         if (end <= start) {
-            return fail(400, { ...values, error: 'The end time must be after the start time.' })
+            return fail(400, { ...values, field: 'time', error: 'The end time must be after the start time.' })
         }
 
         // TODO #293: snappmap opslaan in Directus en koppelen aan de groep

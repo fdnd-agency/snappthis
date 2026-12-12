@@ -2,7 +2,8 @@
 <!-- Werkt zonder JavaScript: het formulier post naar de create-action in groups/[slug]/+page.server.js -->
 <script>
 	// groupName = naam van de groep, voor de titel "New snappmap in ..."
-	let { groupName } = $props();
+	// result = de `form` prop van de pagina: ingevulde waarden + foutmelding, of null
+	let { groupName, result } = $props();
 </script>
 
 <form method="POST" action="?/create" class="create-snappmap-form">
@@ -16,6 +17,9 @@
 		maxlength="50"
 		autocomplete="off"
 		required
+		value={result?.name ?? ''}
+		aria-invalid={result?.field === 'name' ? 'true' : undefined}
+		aria-describedby={result?.field === 'name' ? 'snappmap-error' : undefined}
 	/>
 
 	<!-- fieldset + legend: start en eind horen bij elkaar, een screenreader leest de legend voor bij beide velden -->
@@ -23,17 +27,40 @@
 		<legend class="label">Allow snapps to be added from/till:</legend>
 
 		<label for="snappmap-start">Start</label>
-		<input type="datetime-local" id="snappmap-start" name="time_start" class="input" required />
+		<input
+			type="datetime-local"
+			id="snappmap-start"
+			name="time_start"
+			class="input"
+			required
+			value={result?.time_start ?? ''}
+			aria-invalid={result?.field === 'time' ? 'true' : undefined}
+			aria-describedby={result?.field === 'time' ? 'snappmap-error' : undefined}
+		/>
 
 		<label for="snappmap-end">End</label>
-		<input type="datetime-local" id="snappmap-end" name="time_end" class="input" required />
+		<input
+			type="datetime-local"
+			id="snappmap-end"
+			name="time_end"
+			class="input"
+			required
+			value={result?.time_end ?? ''}
+			aria-invalid={result?.field === 'time' ? 'true' : undefined}
+			aria-describedby={result?.field === 'time' ? 'snappmap-error' : undefined}
+		/>
 	</fieldset>
+
+	{#if result?.error}
+		<!-- role="alert": een screenreader leest de melding meteen voor -->
+		<p id="snappmap-error" class="error" role="alert">{result.error}</p>
+	{/if}
 
 	<!-- Checkbox en knop staan naast elkaar, zoals in het design -->
 	<div class="form-footer">
 		<!-- Checkbox in de label: klikken op de tekst zet hem ook aan of uit -->
 		<label class="checkbox">
-			<input type="checkbox" name="allow_roll" />
+			<input type="checkbox" name="allow_roll" checked={result?.allow_roll ?? false} />
 			Allow uploads from roll
 		</label>
 
@@ -115,6 +142,11 @@
 				block-size: 1.5rem;
 			}
 		}
+	}
+
+	.error {
+		font-size: var(--font-size-p);
+		color: var(--color-accent-red-black-40);
 	}
 
 	.form-footer {
