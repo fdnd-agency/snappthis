@@ -1,3 +1,5 @@
+import { fail } from '@sveltejs/kit'
+
 export const csr = false
 
 export async function load({ fetch, params, url }) {
@@ -23,5 +25,54 @@ export async function load({ fetch, params, url }) {
         slug: params.slug,
         // /groups/[slug]?create toont het formulier
         showForm: url.searchParams.has('create')
+    }
+}
+
+export const actions = {
+    // Nieuwe snappmap: <form action="?/create"> post hierheen
+    create: async ({ request }) => {
+        const formData = await request.formData()
+
+        // Spaties aan het begin en eind weghalen
+        const name = String(formData.get('name') ?? '').trim()
+        // datetime-local geeft een tekst zoals "2026-12-12T14:30"
+        const time_start = String(formData.get('time_start') ?? '')
+        const time_end = String(formData.get('time_end') ?? '')
+        // Een aangevinkte checkbox stuurt "on" mee, een lege checkbox stuurt niets
+        const allow_roll = formData.get('allow_roll') === 'on'
+
+        // Ingevulde waarden, zodat het formulier ze bij een fout weer kan tonen (stap 5)
+        const values = { name, time_start, time_end, allow_roll }
+
+        // Validatie: bij een fout de waarden en melding teruggeven
+        if (!name) {
+            return fail(400, { ...values, error: 'Please enter a snappmap name.' })
+        }
+
+        if (name.length > 50) {
+            return fail(400, { ...values, error: 'The snappmap name can be 50 characters at most.' })
+        }
+
+        if (!time_start || !time_end) {
+            return fail(400, { ...values, error: 'Please enter a start and end time.' })
+        }
+
+        // Tekst omzetten naar een datum, zodat we ze kunnen vergelijken
+        const start = new Date(time_start)
+        const end = new Date(time_end)
+
+        // Geen geldige datum? Dan geeft getTime() NaN (geen getal)
+        if (isNaN(start.getTime()) || isNaN(end.getTime())) {
+            return fail(400, { ...values, error: 'Please enter a valid start and end time.' })
+        }
+
+        if (end <= start) {
+            return fail(400, { ...values, error: 'The end time must be after the start time.' })
+        }
+
+        // TODO #293: snappmap opslaan in Directus en koppelen aan de groep
+
+        // Gelukt: de pagina sluit het formulier (showForm in +page.svelte kijkt naar form.message)
+        return { message: `Snappmap "${name}" has been created.` }
     }
 }
