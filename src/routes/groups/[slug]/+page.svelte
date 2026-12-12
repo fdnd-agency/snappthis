@@ -6,6 +6,8 @@
 
     import Footer from '$lib/components/organisms/Footer.svelte';
 
+    import CreateSnappmapForm from '$lib/components/organisms/CreateSnappmapForm.svelte';
+
     // Formulier openhouden bij een fout, en sluiten na een melding
     const showForm = $derived(form?.error || (data.showForm && !form?.message))
 </script>
@@ -21,27 +23,29 @@
     addOpen={showForm}
 />
 
-{#if showForm}
-    <p>Form comes here</p>
-{/if}
+<main>
+    {#if showForm}
+        <CreateSnappmapForm groupName={data.group.name} />
+    {/if}
 
-<ul class="groups">
-    {#each data.snappmaps as snapmap}
-        <li class="group-list-container">
-            <div class="group-list-stats snappmap">
-                <h2>
-                    <a href={`/snappmaps/${snapmap.slug}`}>
-                        {snapmap.name}
-                    </a>
-                </h2>
+    <ul class="groups">
+        {#each data.snappmaps as snapmap}
+            <li class="group-list-container">
+                <div class="group-list-stats snappmap">
+                    <h2>
+                        <a href={`/snappmaps/${snapmap.slug}`}>
+                            {snapmap.name}
+                        </a>
+                    </h2>
 
-                <p>
-                    {snapmap.time_start} - {snapmap.time_end}
-                </p>
-            </div>
-        </li>
-    {/each}
-</ul>
+                    <p>
+                        {snapmap.time_start} - {snapmap.time_end}
+                    </p>
+                </div>
+            </li>
+        {/each}
+    </ul>
+</main>
 
 <Footer />
 
