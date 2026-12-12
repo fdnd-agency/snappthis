@@ -79,19 +79,16 @@
 	/* Fieldset zonder standaard rand en ruimte van de browser */
 	.times {
 		display: grid;
-		gap: var(--spacing-xs) var(--spacing-s);
+		/* Start en eind naast elkaar, zoals in het design: label boven, veld eronder */
+		grid-auto-flow: column;
+		grid-template-rows: auto auto;
+		grid-auto-columns: 1fr;
+		gap: var(--spacing-xs);
 		margin: 0;
 		padding: 0;
 		border: 0;
 		/* Een fieldset is standaard minstens zo breed als zijn inhoud, hiermee mag hij smaller worden */
 		min-inline-size: 0;
-
-		/* Op bredere schermen staan start en eind naast elkaar, zoals in het design */
-		@container (min-width: 30rem) {
-			grid-auto-flow: column;
-			grid-template-rows: auto auto;
-			grid-auto-columns: 1fr;
-		}
 
 		& legend {
 			padding: 0;
@@ -100,6 +97,23 @@
 
 		& label {
 			color: var(--color-accent-blue);
+		}
+
+		/* De datum en tijd moeten passen naast elkaar: minder ruimte binnenin
+		   en tekst die meegroeit met de breedte van het formulier (cqi) */
+		& .input {
+			/* Een veld is standaard minstens zo breed als zijn inhoud, hiermee past het op smalle schermen */
+			min-inline-size: 0;
+			padding-inline: var(--spacing-xs);
+			font-size: clamp(0.75rem, 4.3cqi - 0.125rem, var(--font-size-h3));
+
+			/* Kalendericoon van de browser links en groter, zoals in het design (Chrome, Edge) */
+			&::-webkit-calendar-picker-indicator {
+				order: -1;
+				margin: 0 var(--spacing-xs) 0 0;
+				inline-size: 1.5rem;
+				block-size: 1.5rem;
+			}
 		}
 	}
 
