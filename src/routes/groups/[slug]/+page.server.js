@@ -1,5 +1,9 @@
 import { fail } from '@sveltejs/kit'
 
+import { createSlug } from '$lib/server/createSlug.js'
+
+const directusUrl = 'https://fdnd-agency.directus.app'
+
 export async function load({ fetch, params, url }) {
     // Get the selected group using the slug from the URL.
     const groupResponse = await fetch(
@@ -28,7 +32,7 @@ export async function load({ fetch, params, url }) {
 
 export const actions = {
     // Nieuwe snappmap: <form action="?/create"> post hierheen
-    create: async ({ request }) => {
+    create: async ({ request, fetch }) => {
         const formData = await request.formData()
 
         // Spaties aan het begin en eind weghalen
@@ -67,7 +71,24 @@ export const actions = {
         if (end <= start) {
             return fail(400, { ...values, field: 'time', error: 'The end time must be after the start time.' })
         }
+    
+        // Slug voor in de url maken: "Zomer 2026" wordt "zomer-2026"
+        const slug = createSlug(name)
 
+        if (!slug) {
+            return fail(400, { ...values, field: 'name', error: 'Please use letters or numbers in the snappmap name.' })
+        }
+
+        // De slug staat in de url (/snappmaps/[slug]), dus die moet uniek zijn
+        const existingResponse = await fetch(
+            `${directusUrl}/items/snappthis_snapmap?filter[slug][_eq]=${slug}&fields=uuid`
+        )
+        const { data: existingSnappmaps } = await existingResponse.json()
+
+        if (existingSnappmaps.length > 0) {
+            return fail(400, { ...values, field: 'name', error: 'A snappmap with this name already exists.' })
+        }
+        
         // TODO #293: snappmap opslaan in Directus en koppelen aan de groep
 
         // Gelukt: de pagina sluit het formulier (showForm in +page.svelte kijkt naar form.message)
