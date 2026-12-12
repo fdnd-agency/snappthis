@@ -63,7 +63,7 @@
 		<!-- Checkbox in de label: klikken op de tekst zet hem ook aan of uit -->
 		<label class="checkbox">
 			<input type="checkbox" name="allow_roll" checked={result?.allow_roll ?? false} />
-			Allow uploads from roll
+			<span>Allow uploads from roll</span>
 		</label>
 
 		<button type="submit" class="submit-button">Create</button>
@@ -112,7 +112,7 @@
 		grid-auto-flow: column;
 		grid-template-rows: auto auto;
 		grid-auto-columns: 1fr;
-		gap: var(--spacing-xs);
+		gap: var(--spacing-xs) var(--spacing-s);
 		margin: 0;
 		padding: 0;
 		border: 0;
@@ -167,9 +167,16 @@
 		cursor: pointer;
 
 		& input {
-			inline-size: 1.5rem;
-			block-size: 1.5rem;
-			accent-color: var(--color-accent-green-black-20);
+			inline-size: 1.25rem;
+			block-size: 1.25rem;
+			margin: 0;
+			/* Aangevinkt: grijs vakje, de browser kiest zelf een wit vinkje (genoeg contrast) */
+			accent-color: var(--color-accent-blue-white-30);
+		}
+
+		/* Ruimte boven en onder de letters weghalen, zodat align-items: center de echte letters centreert naast het vakje */
+		& span {
+			text-box: trim-both cap alphabetic;
 		}
 	}
 
