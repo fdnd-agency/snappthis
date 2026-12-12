@@ -13,9 +13,9 @@ export async function load({ fetch, params, url }) {
     const { data: groups } = await groupResponse.json()
     const group = groups[0]
 
-    // Get the Snappmaps that are connected to this group's UUID.
+    // Snappmaps van deze groep, nieuwste starttijd bovenaan (zoals in het design)
     const snappmapsResponse = await fetch(
-        `https://fdnd-agency.directus.app/items/snappthis_snapmap?filter[groups][snappthis_group_uuid][_eq]=${group.uuid}&fields=uuid,slug,name,time_start,time_end`
+        `https://fdnd-agency.directus.app/items/snappthis_snapmap?filter[groups][snappthis_group_uuid][_eq]=${group.uuid}&fields=uuid,slug,name,time_start,time_end&sort=-time_start`
     )
 
     const { data: snappmaps } = await snappmapsResponse.json()
