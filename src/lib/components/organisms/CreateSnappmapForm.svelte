@@ -1,12 +1,14 @@
 <!-- Formulier om een nieuwe snappmap aan te maken, staat boven de snappmaplijst -->
 <!-- Werkt zonder JavaScript: het formulier post naar de create-action in groups/[slug]/+page.server.js -->
 <script>
+	import { enhance } from '$app/forms';
 	// groupName = naam van de groep, voor de titel "New snappmap in ..."
 	// result = de `form` prop van de pagina: ingevulde waarden + foutmelding, of null
 	let { groupName, result } = $props();
 </script>
 
-<form method="POST" action="?/create" class="create-snappmap-form">
+<!-- Met JavaScript (use:enhance) wordt het formulier verstuurd zonder dat de hele pagina herlaadt -->
+<form method="POST" action="?/create" class="create-snappmap-form" use:enhance>
 	<label for="snappmap-name" class="label">New snappmap in {groupName}:</label>
 	<input
 		type="text"

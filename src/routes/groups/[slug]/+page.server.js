@@ -1,7 +1,5 @@
 import { fail } from '@sveltejs/kit'
 
-export const csr = false
-
 export async function load({ fetch, params, url }) {
     // Get the selected group using the slug from the URL.
     const groupResponse = await fetch(
