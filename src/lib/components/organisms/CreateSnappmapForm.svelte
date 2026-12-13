@@ -213,6 +213,8 @@
 		.times .input {
 			-webkit-appearance: none;
 			appearance: none;
+			/* Zonder native uiterlijk wordt een leeg veld lager: even hoog als het naamveld */
+			min-block-size: calc(1.5rem + var(--font-size-h3) * 1.2);
 		}
 	}
 </style>
