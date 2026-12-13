@@ -20,6 +20,11 @@
     })
 </script>
 
+<svelte:head>
+    <title>{data.group.name} | SnappThis</title>
+    <meta name="description" content="View the snappmaps of {data.group.name} or create a new one." />
+</svelte:head>
+
 <!-- De + opent het formulier via ?create en sluit het weer zonder ?create -->
 <Header 
     title="Your snappmaps"
