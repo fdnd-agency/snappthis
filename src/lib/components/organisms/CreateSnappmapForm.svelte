@@ -116,7 +116,7 @@
 		/* Start en eind naast elkaar, zoals in het design: label boven, veld eronder */
 		grid-auto-flow: column;
 		grid-template-rows: auto auto;
-		grid-auto-columns: 1fr;
+		grid-auto-columns: minmax(0, 1fr);
 		gap: var(--spacing-xs) var(--spacing-s);
 		margin: 0;
 		padding: 0;
@@ -140,6 +140,8 @@
 			min-inline-size: 0;
 			padding-inline: var(--spacing-xs);
 			font-size: clamp(0.75rem, 4.3cqi - 0.125rem, var(--font-size-h3));
+			display: block;
+			max-inline-size: 100%;
 
 			/* Kalendericoon van de browser links en groter, zoals in het design (Chrome, Edge) */
 			&::-webkit-calendar-picker-indicator {
