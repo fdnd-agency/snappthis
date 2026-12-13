@@ -10,7 +10,20 @@
 
     // Formulier openhouden bij een fout, en sluiten na een melding
     const showForm = $derived(form?.error || (data.showForm && !form?.message))
+
+    // Element van de succesmelding, om er focus op te zetten
+    let messageEl = $state()
+
+    // Na opslaan: focus naar de melding, zodat de screenreader hem voorleest
+    $effect(() => {
+        if (form?.message) messageEl?.focus()
+    })
 </script>
+
+<svelte:head>
+    <title>{data.group.name} | SnappThis</title>
+    <meta name="description" content="View the snappmaps of {data.group.name} or create a new one." />
+</svelte:head>
 
 <!-- De + opent het formulier via ?create en sluit het weer zonder ?create -->
 <Header 
@@ -29,8 +42,9 @@
     {/if}
 
     {#if form?.message}
-        <!-- role="status": een screenreader leest de melding voor -->
-        <p class="message" role="status">{form.message}</p>
+        <!-- role="status" + focus: een screenreader leest de melding voor -->
+        <!-- tabindex="-1": de melding kan focus krijgen, maar zit niet in de Tab-volgorde -->
+        <p class="message" role="status" tabindex="-1" bind:this={messageEl}>{form.message}</p>
     {/if}
 
     <ul class="groups">

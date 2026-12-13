@@ -96,7 +96,7 @@
 		font-size: var(--font-size-h3);
 
 		&::placeholder {
-			color: var(--color-accent-blue-white-50);
+			color: var(--color-accent-blue-white-20);
 		}
 
 		&:focus-visible {
