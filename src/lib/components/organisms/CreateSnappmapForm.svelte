@@ -5,6 +5,9 @@
 	// groupName = naam van de groep, voor de titel "New snappmap in ..."
 	// result = de `form` prop van de pagina: ingevulde waarden + foutmelding, of null
 	let { groupName, result } = $props();
+
+	// Vandaag als begin-datum voor de datumkiezer: dagen in het verleden zijn uitgeschakeld
+	const minDate = new Date().toISOString().slice(0, 10) + 'T00:00';
 </script>
 
 <!-- Met JavaScript (use:enhance) wordt het formulier verstuurd zonder dat de hele pagina herlaadt -->
@@ -31,6 +34,7 @@
 		<label for="snappmap-start">Start</label>
 		<input
 			type="datetime-local"
+			min={minDate}
 			id="snappmap-start"
 			name="time_start"
 			class="input"
@@ -43,6 +47,7 @@
 		<label for="snappmap-end">End</label>
 		<input
 			type="datetime-local"
+			min={minDate}
 			id="snappmap-end"
 			name="time_end"
 			class="input"

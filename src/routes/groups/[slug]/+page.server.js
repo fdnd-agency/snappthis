@@ -71,6 +71,14 @@ export const actions = {
         if (end <= start) {
             return fail(400, { ...values, field: 'time', error: 'The end time must be after the start time.' })
         }
+
+        // Vandaag als tekst (jjjj-mm-dd), om te vergelijken met de startdatum
+        const today = new Date().toISOString().slice(0, 10)
+
+        // Start mag niet in het verleden liggen (eerder dan vandaag)
+        if (time_start.slice(0, 10) < today) {
+            return fail(400, { ...values, field: 'time', error: 'The start time cannot be in the past.' })
+        }
     
         // Slug voor in de url maken: "Zomer 2026" wordt "zomer-2026"
         const slug = createSlug(name)
