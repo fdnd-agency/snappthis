@@ -68,6 +68,14 @@ export const actions = {
             return fail(400, { ...values, field: 'time', error: 'The end time must be after the start time.' })
         }
 
+        // Vandaag als tekst (jjjj-mm-dd), om te vergelijken met de startdatum
+        const today = new Date().toISOString().slice(0, 10)
+
+        // Start mag niet in het verleden liggen (eerder dan vandaag)
+        if (time_start.slice(0, 10) < today) {
+            return fail(400, { ...values, field: 'time', error: 'The start time cannot be in the past.' })
+        }
+
         // TODO #293: snappmap opslaan in Directus en koppelen aan de groep
 
         // Gelukt: de pagina sluit het formulier (showForm in +page.svelte kijkt naar form.message)
