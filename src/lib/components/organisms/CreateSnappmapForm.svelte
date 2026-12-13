@@ -206,4 +206,13 @@
 			outline-offset: 4px;
 		}
 	}
+
+	/* Alleen iOS Safari (kent -webkit-touch-callout): het native datumveld negeert de breedte,
+	   met appearance: none volgt het de kolom en blijft de gap zichtbaar */
+	@supports (-webkit-touch-callout: none) {
+		.times .input {
+			-webkit-appearance: none;
+			appearance: none;
+		}
+	}
 </style>
