@@ -34,12 +34,14 @@ let starCount =$derived (
     reactions.filter((reaction) => reaction.action === "star").length
 )
 
+
 import HeartActive from "$lib/assets/icons/HeartActive.svg";
 import HeartWhite from "$lib/assets/icons/HeartWhite.svg";
 import TomatoActive from "$lib/assets/icons/TomatoActive.svg"
 import TomatoWhite from "$lib/assets/icons/TomatoWhite.svg";
 import StarActive from "$lib/assets/icons/StarActive.svg"
 import StarWhite from "$lib/assets/icons/StarWhite.svg";
+import TomatoSplash from "../atoms/TomatoSplash.svelte";
 
 </script>
 
@@ -61,6 +63,8 @@ import StarWhite from "$lib/assets/icons/StarWhite.svg";
         <span> {starCount}</span>
     </button>
 </form>
+
+<TomatoSplash />
 
 
 <style>
