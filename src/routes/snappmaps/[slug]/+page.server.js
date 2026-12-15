@@ -49,7 +49,9 @@ async function getSnappmap(fetch, slug) {
 		userGroupSlugs.includes(g.snappthis_group_uuid?.slug)
 	);
 
-	const isActive = new Date(snappmap.time_end) > new Date();
+	// const isActive = new Date(snappmap.time_end) > new Date();
+	// NIET COMMITTEN: test only, makes every snappmap active
+	const isActive = true;
 
 	return {
 		snappmap: {
