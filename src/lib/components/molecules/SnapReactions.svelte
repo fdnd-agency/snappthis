@@ -34,6 +34,8 @@ let starCount =$derived (
     reactions.filter((reaction) => reaction.action === "star").length
 )
 
+let showSplash = $state(true);
+
 
 import HeartActive from "$lib/assets/icons/HeartActive.svg";
 import HeartWhite from "$lib/assets/icons/HeartWhite.svg";
@@ -64,8 +66,9 @@ import TomatoSplash from "../atoms/TomatoSplash.svelte";
     </button>
 </form>
 
+{#if showSplash}
 <TomatoSplash />
-
+{/if}
 
 <style>
 
