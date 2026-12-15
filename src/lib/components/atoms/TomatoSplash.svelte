@@ -4,6 +4,7 @@
 
 <div class="splash" aria-hidden="true">
 <img src="{TomatoActive}" alt=""/>
+<div class="red-layer"></div>
 </div>
 
 <style>
@@ -11,6 +12,8 @@
 .splash {
     position: fixed;
     inset: 0;
+    z-index: 1000;
+    pointer-events: none;
 }    
 
 .splash img{
@@ -28,6 +31,20 @@
   0% { transform: scale(1); opacity: 1;}
   90% { transform: scale(15); opacity: 1;}
   100% { transform: scale(15); opacity: 0;}
+}
+
+.red-layer {
+    background-color: var(--color-accent-red);
+    width: 100%;
+    height: 100%;
+    animation: fade 1s 0.9s linear;
+    opacity: 0;
+}
+
+@keyframes fade {
+  0% { opacity: 0;}
+  50% { opacity: 0.8;}
+  100% { opacity: 0;}
 }
 
 </style>
