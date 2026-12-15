@@ -5,6 +5,7 @@
 <div class="splash" aria-hidden="true">
 <img src="{TomatoActive}" alt=""/>
 <div class="red-layer"></div>
+<div class="splatter"></div>
 </div>
 
 <style>
@@ -45,6 +46,16 @@
   0% { opacity: 0;}
   50% { opacity: 0.8;}
   100% { opacity: 0;}
+}
+
+.splatter {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 20px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--color-accent-red);
 }
 
 </style>
