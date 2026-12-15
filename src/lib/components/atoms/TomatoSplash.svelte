@@ -20,6 +20,14 @@
     width: 30px;
     height: 30px;
     translate: -50% -50%;
+    opacity: 0;
+    animation: zoom 1s linear;
+}
+
+@keyframes zoom {
+  0% { transform: scale(1); opacity: 1;}
+  90% { transform: scale(15); opacity: 1;}
+  100% { transform: scale(15); opacity: 0;}
 }
 
 </style>
