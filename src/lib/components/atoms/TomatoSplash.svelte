@@ -43,6 +43,10 @@
     .splash img, .splatter {
         display: none;
     }
+    
+    .red-layer {
+        animation-delay: 0s;
+    }
 }
 
 .red-layer {
