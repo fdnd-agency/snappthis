@@ -64,18 +64,18 @@ import TomatoSplash from "../atoms/TomatoSplash.svelte";
 
 
 <form method="POST" action="?/react" use:enhance={react} >
-    <button type="submit" name="action" value="like" aria-pressed="{hasLiked}">
+    <button type="submit" name="action" value="like" aria-pressed="{hasLiked}" aria-label={`like, ${likeCount}`}>
         <img src={hasLiked ? HeartActive : HeartWhite} alt="" />
         <span> {likeCount}</span>
     </button>
 
-    <button type="submit" name="action" value="tomato" aria-pressed={hasTomato}>
+    <button type="submit" name="action" value="tomato" aria-pressed={hasTomato} aria-label={`tomato, ${tomatoCount}`}>
         <img src={hasTomato ? TomatoActive : TomatoWhite} alt="" />
         <span> {tomatoCount}</span>
     </button>
 
 
-    <button type="submit" name="action" value="star" aria-pressed={hasStarred} >
+    <button type="submit" name="action" value="star" aria-pressed={hasStarred} aria-label={`star, ${starCount}`} >
         <img src={hasStarred ? StarActive :StarWhite} alt="" />
         <span> {starCount}</span>
     </button>
