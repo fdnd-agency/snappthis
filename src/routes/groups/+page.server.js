@@ -1,5 +1,7 @@
 import { fail } from '@sveltejs/kit';
 
+import { createSlug } from '$lib/server/createSlug.js';
+
 const directusUrl = 'https://fdnd-agency.directus.app';
 
 // Vaste gebruiker (Anne-Fleur Pietersen) zolang er geen login is, zij is de admin
@@ -42,12 +44,7 @@ export const actions = {
         }
 
         // Slug voor in de url maken: "Psychology 2a" wordt "psychology-2a"
-        const slug = name
-            .toLowerCase()
-            .normalize('NFD')
-            .replace(/[\u0300-\u036f]/g, '') // accenten weghalen: é wordt e
-            .replace(/[^a-z0-9]+/g, '-') // alles wat geen letter of cijfer is wordt een streepje
-            .replace(/^-|-$/g, '') // geen streepje aan het begin of eind
+        const slug = createSlug(name)
 
         if (!slug) {
             return fail(400, { name, error: 'Please use letters or numbers in the group name.' })
