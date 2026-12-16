@@ -10,9 +10,12 @@
 	// A list is one photo per row
 	const columns = $derived(isList ? 1 : Number(view));
 
-	// Fewer columns = bigger photos, so ask Directus for a bigger image.
-	// 900 / 3 = 300, the size we used before for the default grid.
+	// Fallback size for browsers without srcset support. 900 / 3 = 300 for the default grid
 	const imageSize = $derived(Math.round(900 / columns));
+
+	// How wide one photo is on screen, so the browser picks the right image from srcset.
+	// The list is full width, but never wider than 40rem (see the CSS below)
+	const imageSizes = $derived(isList ? '(min-width: 40rem) 40rem, 100vw' : `calc(100vw / ${columns})`);
 
 	// "23 Nov 2026, 14:05". The time zone is fixed, so the server and the browser
 	// show the same time (the server may run in another time zone than the user)
@@ -34,6 +37,7 @@
 				<SnappThumbnail
 					{snapp}
 					size={imageSize}
+					sizes={imageSizes}
 					eager={index < columns}
 					label="Snapp {index + 1} of {snapps.length} in {snappmapName}"
 				/>
