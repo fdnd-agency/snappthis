@@ -5,7 +5,12 @@
 <div class="splash" aria-hidden="true">
 <img src="{TomatoActive}" alt=""/>
 <div class="red-layer"></div>
-<div class="splatter"></div>
+<div class="splatters">
+    <span class="splatter"></span>
+    <span class="splatter"></span>
+    <span class="splatter"></span>
+    <span class="splatter"></span>
+</div>
 </div>
 
 <style>
@@ -68,7 +73,12 @@
 
 @keyframes fly {
     0% { transform: translate(0,0 ); opacity: 1;}
-    80% { transform: translate(80px, 80px); opacity: 1;}
+    100% { transform: translate(var(--x), var(--y)); opacity: 1;}
 }
+
+.splatter:nth-child(1) {--x: 150px; --y: 150px; }
+.splatter:nth-child(2) {--x: -150px; --y: 150px; }
+.splatter:nth-child(3) {--x: 150px; --y: -150px; }
+.splatter:nth-child(4) {--x: -150px; --y: -150px; }
 
 </style>
