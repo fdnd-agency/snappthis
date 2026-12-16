@@ -10,6 +10,7 @@
     <span class="splatter"></span>
     <span class="splatter"></span>
     <span class="splatter"></span>
+    <span class="splatter"></span>
 </div>
 </div>
 
@@ -72,17 +73,18 @@
     border-radius: 80% 0 55% 50% / 55% 0 80% 50%;
     background-color: var(--color-accent-red-black-40);
     opacity: 0;
-    animation: fly 1s calc(0.9s + var(--delay)) ease-out;
+    animation: fly 0.15s calc(0.9s + var(--delay, 0s)) ease-out;
 }
 
 @keyframes fly {
-    0% { transform: translate(0,0 )  rotate(var(--r)); opacity: 0.8;}
-    100% { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0;}
+    0% { transform: translate(0,0 )  rotate(var(--r)) rotate(-45deg) scaleX(1.8) rotate(45deg); opacity: 0.8;}
+    80% { opacity: 0.8; }
+    100% { transform: translate(var(--x), var(--y)) rotate(var(--r)) rotate(-45deg) scaleX(1.8) rotate(45deg); opacity: 0;}
 }
 
 .splatter:nth-child(1) {--x: 150px; --y: 150px; --r: 250deg; --size: 20px; --delay: 0s;  }
 .splatter:nth-child(2) {--x: -150px; --y: 150px; --r: 360deg; --size: 55px;--delay: 0.15s; }
 .splatter:nth-child(3) {--x: 150px; --y: -150px; --r: 180deg; --size: 35px; --delay: 0.20s; }
 .splatter:nth-child(4) {--x: -150px; --y: -150px;  --r: 80deg; --size: 45px; --delay: 0.25s; }
-
+.splatter:nth-child(5) {--x: -150px; --y: -150px;  --r: 80deg; --size: 45px; --delay: 0.25s; }
 </style>
