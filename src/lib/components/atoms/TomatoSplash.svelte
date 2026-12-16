@@ -62,6 +62,13 @@
     height: 50px;
     border-radius: 50%;
     background-color: var(--color-accent-red);
+    opacity: 0;
+    animation: fly 1s 0.9s ease-out;
+}
+
+@keyframes fly {
+    0% { transform: translate(0,0 ); opacity: 1;}
+    80% { transform: translate(80px, 80px); opacity: 1;}
 }
 
 </style>
