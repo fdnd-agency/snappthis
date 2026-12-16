@@ -21,8 +21,10 @@
 		tick().then(() => messageEl?.focus()); // tick: wachten tot de melding in de pagina staat
 
 		const timer = setTimeout(() => {
-			// Eerst de focus naar de + knop, anders raakt de screenreader de focus kwijt
-			document.querySelector('.add-button')?.focus();
+			// Focus alleen naar de + knop als de gebruiker nog op de melding staat, anders niet verspringen
+			if (document.activeElement === messageEl) {
+				document.querySelector('.add-button')?.focus();
+			}
 			visible = false;
 		}, 3000);
 
