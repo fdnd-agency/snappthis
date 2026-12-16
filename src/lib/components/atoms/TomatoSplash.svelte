@@ -73,7 +73,7 @@
     border-radius: 80% 0 55% 50% / 55% 0 80% 50%;
     background-color: var(--color-accent-red-black-40);
     opacity: 0;
-    animation: fly 0.15s calc(0.9s + var(--delay, 0s)) ease-out;
+    animation: fly 0.15s calc(0.9s + var(--delay, 0s)) ease-in;
 }
 
 @keyframes fly {
@@ -82,9 +82,9 @@
     100% { transform: translate(var(--x), var(--y)) rotate(var(--r)) rotate(-45deg) scaleX(1.8) rotate(45deg); opacity: 0;}
 }
 
-.splatter:nth-child(1) {--x: 150px; --y: 150px; --r: 250deg; --size: 20px; --delay: 0s;  }
-.splatter:nth-child(2) {--x: -150px; --y: 150px; --r: 360deg; --size: 55px;--delay: 0.15s; }
-.splatter:nth-child(3) {--x: 150px; --y: -150px; --r: 180deg; --size: 35px; --delay: 0.20s; }
-.splatter:nth-child(4) {--x: -150px; --y: -150px;  --r: 80deg; --size: 45px; --delay: 0.25s; }
-.splatter:nth-child(5) {--x: -150px; --y: -150px;  --r: 80deg; --size: 45px; --delay: 0.25s; }
+.splatter:nth-child(1) { left: 38%; top: 39%; --x: -25vw; --y: -19vh; --r: 82deg; --size: 6.5vw; --delay: 0.28s;  }
+.splatter:nth-child(2) { left: 53%; top: 32%;--x: 14vw; --y: -23vh; --r: 166deg; --size: 5vw;--delay: 0.38s; }
+.splatter:nth-child(3) { left: 38%; top: 42%;--x: -36vw; --y: -7vh; --r: 56deg; --size: 10vw; --delay: 0.5s; }
+.splatter:nth-child(4) { left: 43%; top: 68%;--x: -38vw; --y: 26vh;  --r: 11deg; --size: 18vw; --delay: 0.52s; }
+.splatter:nth-child(5) { left: 52%; top: 49%;--x: 20vw; --y: -0vh;  --r: 225deg; --size: 6vw; --delay: 0.72s; }
 </style>
