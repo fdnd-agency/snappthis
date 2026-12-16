@@ -7,15 +7,18 @@
 
 	const isList = $derived(view === 'list');
 
-	// A list is one photo per row
+	// A list is one snapp per row
 	const columns = $derived(isList ? 1 : Number(view));
 
-	// Fallback size for browsers without srcset support. 900 / 3 = 300 for the default grid
-	const imageSize = $derived(Math.round(900 / columns));
+	// Fallback size for browsers without srcset support. 900 / 3 = 300 for the default grid.
+	// In the list the photo is small (30% of the row), so 300 is enough there too
+	const imageSize = $derived(isList ? 300 : Math.round(900 / columns));
 
 	// How wide one photo is on screen, so the browser picks the right image from srcset.
-	// The list is full width, but never wider than 40rem (see the CSS below)
-	const imageSizes = $derived(isList ? '(min-width: 40rem) 40rem, 100vw' : `calc(100vw / ${columns})`);
+	// List: the photo is 30% of the row, but never wider than 10rem (30% of 34rem is about 10rem)
+	const imageSizes = $derived(
+		isList ? '(min-width: 34rem) 10rem, 30vw' : `calc(100vw / ${columns})`
+	);
 
 	// "23 Nov 2026, 14:05". The time zone is fixed, so the server and the browser
 	// show the same time (the server may run in another time zone than the user)
@@ -42,7 +45,7 @@
 					label="Snapp {index + 1} of {snapps.length} in {snappmapName}"
 				/>
 
-				<!-- Only in the list view: when and where the photo was taken -->
+				<!-- Only in the list view: when and where the photo was taken, next to the photo (like in Figma) -->
 				{#if isList && snapp.date}
 					<p class="details">
 						<time datetime={snapp.date}>{dateFormat.format(new Date(snapp.date))}</time>
@@ -68,23 +71,29 @@
 		list-style: none;
 	}
 
-	/* In the list there is more room between the photos, for the details.
-	   On wide screens the list stays narrow and centred, so a photo never
-	   fills the whole screen and the 900px image stays sharp */
-	.snapp-grid.list {
-		row-gap: var(--spacing-m);
-		max-inline-size: 40rem;
-		margin-inline: auto;
+	/* Every row: a small photo on the left, the details on the right (like in Figma).
+	   The photo is 30% of the row, but never wider than 10rem on wide screens */
+	.snapp-grid.list li {
+		display: grid;
+		grid-template-columns: min(30%, 10rem) 1fr;
+		align-items: start;
 	}
 
+	/* The details are stacked: the date as the main line, the location below it */
 	.details {
-		display: flex;
-		justify-content: space-between;
-		flex-wrap: wrap;
+		display: grid;
 		gap: var(--spacing-xs);
-		padding: var(--spacing-xs) var(--spacing-s);
-		font-size: var(--font-size-p);
-		color: var(--color-accent-blue-white-30);
+		padding: var(--spacing-s);
+
+		time {
+			font-size: var(--font-size-h5);
+			color: var(--color-accent-blue);
+		}
+
+		span {
+			font-size: var(--font-size-p);
+			color: var(--color-accent-blue-white-50);
+		}
 	}
 
 	.empty {
