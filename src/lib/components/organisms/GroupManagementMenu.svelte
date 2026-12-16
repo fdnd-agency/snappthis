@@ -87,6 +87,11 @@
 			height: 1.4rem;
 			background-color: currentColor; /* zelfde kleur als de tekst */
 			mask: var(--icon) no-repeat center / contain; /* knipt de vorm van het icoon uit */
+			/* Forced colors (hoog contrast): de achtergrondkleur wordt anders weggehaald, dus het icoon ook */
+			@media (forced-colors: active) {
+				background-color: CanvasText; /* systeemkleur voor tekst, altijd zichtbaar */
+				forced-color-adjust: none; /* deze kleur niet laten overschrijven */
+			}
 		}
 	}
 
