@@ -7,6 +7,8 @@
 
     import GroupManagementMenu from '$lib/components/organisms/GroupManagementMenu.svelte';
 
+    import SuccessMessage from '$lib/components/molecules/SuccessMessage.svelte';
+
     import { goto } from '$app/navigation';
 
     // form = wat de action terug geeft (naam + foutmelding, of een melding), of null
@@ -97,10 +99,8 @@
         <CreateGroupForm result={form} />
     {/if}
 
-    {#if form?.message}
-        <!-- role="status": een screenreader leest de melding voor -->
-        <p class="message" role="status">{form.message}</p>
-    {/if}
+    <!-- Melding na aanmaken, verlaten of verwijderen: wordt voorgelezen en verdwijnt na 3 seconden -->
+    <SuccessMessage result={form} />
 
     <ul class="groups" class:enhanced={hasJs} role="list">
         {#each data.groups as group}
@@ -171,13 +171,6 @@
     .groups {
         container-type: inline-size;
         list-style: none;
-    }
-
-    .message {
-        padding: var(--spacing-s);
-        background-color: var(--color-accent-blue-white-90);
-        color: var(--color-accent-blue);
-        font-size: var(--font-size-p);
     }
 
     /* Kleine afstand tussen de groepsnaam en het pijltje */
