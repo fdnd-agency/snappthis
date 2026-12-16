@@ -34,9 +34,9 @@
 }
 
 @keyframes zoom {
-  0% { transform: scale(1); opacity: 1;}
-  90% { transform: scale(15); opacity: 1;}
-  100% { transform: scale(15); opacity: 0;}
+  0% { transform: translate(23vw,-45vh) scale(1); opacity: 1;}
+  90% { transform:translate(5vw,5vh) scale(15); opacity: 1;}
+  100% { transform:translate(0,0) scale(15); opacity: 0;}
 }
 
 @media (prefers-reduced-motion: reduce) {
