@@ -123,7 +123,7 @@
 	.polaroid {
 		display: grid;
 		gap: var(--spacing-s);
-		width: 100%;
+		width: min(100%, 28rem, 55svh);
 		padding: 0.75rem 0.75rem 1rem;
 		background-color: var(--color-white);
 		box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.2);
