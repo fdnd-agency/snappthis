@@ -38,12 +38,9 @@
 	.create-group-form {
 		display: grid;
 		gap: var(--spacing-s);
-		padding: var(--spacing-m) var(--spacing-s);
+		/* Inhoud max 600px breed en in het midden, maar altijd minstens 16px ruimte aan de zijkant */
+		padding: var(--spacing-m) max(calc((100% - 600px) / 2), var(--spacing-s));
 		background-color: var(--color-accent-blue-white-90);
-
-		@media (min-width: 768px) {
-			padding-inline: max(calc((100% - 600px) / 2), var(--spacing-s));
-		}
 	}
 
 	.label {
