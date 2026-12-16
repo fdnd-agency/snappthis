@@ -76,8 +76,8 @@
 }
 
 @keyframes fly {
-    0% { transform: translate(0,0 ); opacity: 1;}
-    100% { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 1;}
+    0% { transform: translate(0,0 )  rotate(var(--r)); opacity: 0.8;}
+    100% { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0;}
 }
 
 .splatter:nth-child(1) {--x: 150px; --y: 150px; --r: 250deg; --size: 20px; --delay: 0s;  }
