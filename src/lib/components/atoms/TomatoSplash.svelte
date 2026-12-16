@@ -34,6 +34,12 @@
   100% { transform: scale(15); opacity: 0;}
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .splash img, .splatter {
+        display: none;
+    }
+}
+
 .red-layer {
     background-color: var(--color-accent-red);
     width: 100%;
