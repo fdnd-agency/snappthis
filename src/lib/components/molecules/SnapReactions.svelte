@@ -39,8 +39,13 @@ let starCount =$derived (
 let showSplash = $state(false);
 
 function react ({submitter}) {
-  if (submitter.value === 'tomato');
+  if (submitter.value === 'tomato'); {
   showSplash = true;
+
+setTimeout(() => {
+  showSplash = false;
+}, 2000)
+}
 }
 
 import HeartActive from "$lib/assets/icons/HeartActive.svg";
