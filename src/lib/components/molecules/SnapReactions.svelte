@@ -1,5 +1,6 @@
 <script>
 
+// importeer enhance, zodat het formulier verstuurd wordt zonder dat de pagina herlaadt
 import { enhance } from "$app/forms";
 
 let { reactions} = $props();
@@ -36,12 +37,15 @@ let starCount =$derived (
     reactions.filter((reaction) => reaction.action === "star").length
 )
 
+// begint op false anders speelt de animatie al af bij het laden van de pagina
 let showSplash = $state(false);
 
 function react ({submitter}) {
-  if (submitter.value === 'tomato'); {
+// als je op de tomaat klikt en nog geen tomaat had dan wordt de splash opnieuw afgespeeld
+  if (submitter.value === 'tomato' && !hasTomato) {
   showSplash = true;
 
+// Na 2s de splash weer weghalen, zodat hij bij de volgende klik opnieuw afspeeld
 setTimeout(() => {
   showSplash = false;
 }, 2000)
