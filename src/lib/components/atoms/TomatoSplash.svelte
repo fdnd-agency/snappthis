@@ -31,7 +31,7 @@
     height: 30px;
     translate: -50% -50%;
     opacity: 0;
-    animation: zoom 1s linear;
+    animation: zoom 0.7s linear;
 }
 
 @keyframes zoom {
@@ -54,7 +54,7 @@
     background-color: var(--color-accent-red);
     width: 100%;
     height: 100%;
-    animation: fade 1s 0.9s linear;
+    animation: fade 1s 0.65s linear;
     opacity: 0;
 }
 
@@ -73,7 +73,7 @@
     border-radius: 80% 0 55% 50% / 55% 0 80% 50%;
     background-color: var(--color-accent-red-black-40);
     opacity: 0;
-    animation: fly 0.15s calc(0.9s + var(--delay, 0s)) ease-in;
+    animation: fly 0.15s calc(0.65s + var(--delay, 0s)) ease-in;
 }
 
 @keyframes fly {
