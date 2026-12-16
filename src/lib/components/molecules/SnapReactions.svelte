@@ -36,8 +36,12 @@ let starCount =$derived (
     reactions.filter((reaction) => reaction.action === "star").length
 )
 
-let showSplash = $state(true);
+let showSplash = $state(false);
 
+function react ({submitter}) {
+  if (submitter.value === 'tomato');
+  showSplash = true;
+}
 
 import HeartActive from "$lib/assets/icons/HeartActive.svg";
 import HeartWhite from "$lib/assets/icons/HeartWhite.svg";
@@ -50,7 +54,7 @@ import TomatoSplash from "../atoms/TomatoSplash.svelte";
 </script>
 
 
-<form method="POST" action="?/react" use:enhance >
+<form method="POST" action="?/react" use:enhance={react} >
     <button type="submit" name="action" value="like" aria-pressed="{hasLiked}">
         <img src={hasLiked ? HeartActive : HeartWhite} alt="" />
         <span> {likeCount}</span>
