@@ -1,5 +1,7 @@
 <script>
 
+import { enhance } from "$app/forms";
+
 let { reactions} = $props();
 
 const userUuid ="5e9589a5-ebfa-4a99-87a6-010f2f571444";
@@ -48,7 +50,7 @@ import TomatoSplash from "../atoms/TomatoSplash.svelte";
 </script>
 
 
-<form method="POST" action="?/react">
+<form method="POST" action="?/react" use:enhance >
     <button type="submit" name="action" value="like" aria-pressed="{hasLiked}">
         <img src={hasLiked ? HeartActive : HeartWhite} alt="" />
         <span> {likeCount}</span>
