@@ -4,11 +4,13 @@
 <script>
 	import { enhance } from '$app/forms';
 
+	import { updateWithTransition } from '$lib/viewTransition.js';
+
 	// result = de `form` prop van de pagina: wat de action teruggaf (naam + foutmelding), of null
 	let { result } = $props();
 </script>
 
-<form method="POST" action="?/create" class="create-group-form" use:enhance>
+<form method="POST" action="?/create" class="create-group-form" use:enhance={() => updateWithTransition}>
 	<label for="group-name" class="label">New group:</label>
 
 	<!-- Bij een fout blijft de ingevulde naam staan, en leest een screenreader de foutmelding voor -->
