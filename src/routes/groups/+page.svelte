@@ -104,7 +104,8 @@
 
     <ul class="groups" class:enhanced={hasJs} role="list">
         {#each data.groups as group}
-            <li>
+            <!-- Alleen de net gemaakte groep (slug uit de action) krijgt de naam van het formulier -->
+            <li style:view-transition-name={group.slug === form?.slug ? 'new-group' : undefined}>
                 <!-- De div heeft events voor lang indrukken. Dat mag, omdat het pijltje hetzelfde menu opent voor toetsenbord en screenreader -->
                 <!-- svelte-ignore a11y_no_static_element_interactions -->
                 <div

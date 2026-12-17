@@ -40,6 +40,8 @@
 		gap: var(--spacing-s);
 		padding: var(--spacing-m) var(--spacing-s);
 		background-color: var(--color-accent-blue-white-90);
+		/* Zelfde naam als de nieuwe groep in de lijst: de browser morpht het formulier naar die groep */
+		view-transition-name: new-group;
 
 		@media (min-width: 768px) {
 			padding-inline: max(calc((100% - 600px) / 2), var(--spacing-s));
