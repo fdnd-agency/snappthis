@@ -79,8 +79,8 @@ export const actions = {
             return fail(500, { name, error: 'Something went wrong, please try again.' })
         }
 
-        // Gelukt: de pagina toont een melding en sluit het formulier, de nieuwe groep staat bovenaan
-        return { message: `Group "${name}" has been created.` }
+       // slug: zo weet de pagina welke groep nieuw is, voor de morph-animatie
+        return { message: `Group "${name}" has been created.`, slug }
     },
 
     // Groep verlaten: <form action="?/leave"> post hierheen
