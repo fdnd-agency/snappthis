@@ -37,7 +37,6 @@ import StarActive from "$lib/assets/icons/StarActive.svg";
     <img src={StarActive} alt="star">
     <div class="feedback-text">
     <p>You have saved this snap!</p>
-<p>Click the star again to remove it. </p>
     </div>
 </div>
 {/if}
@@ -51,6 +50,15 @@ import StarActive from "$lib/assets/icons/StarActive.svg";
     padding: 1rem;
     gap: 0.5rem;
     width: 100%;
+}
+
+.feedback-star {
+    align-items: center;
+}
+
+.feedback-star p {
+    margin: 0;
+    translate: 0 2px;
 }
 
 .feedback-text {
