@@ -123,6 +123,7 @@ width="800" height="800" alt="" loading="eager" fetchpriority="high"  />
   color:var(--color-accent-blue);
   border-radius: 2rem;
   padding: var(--spacing-xs);
+  padding-inline: var(--spacing-s);
   margin-top: var(--spacing-xs);
 }
 
